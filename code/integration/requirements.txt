@@ -1,0 +1,2 @@
+-r ../requirements-service.txt
+moto[s3]>=5.1,<6

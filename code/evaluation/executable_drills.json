@@ -1,0 +1,47 @@
+{
+  "schema_version": "ghosttrace.executable-drills.v1",
+  "environment": "temporary SQLite and synthetic memory connector",
+  "scenario_count": 3,
+  "passed": 3,
+  "scenarios": [
+    {
+      "fault": "record_restored",
+      "treatment": "DELETE",
+      "checks": {
+        "completed_before_fault": true,
+        "detected": true,
+        "fresh_approval_required": true,
+        "verification_did_not_mutate": true,
+        "unrelated_tenant_preserved": true,
+        "audit_integrity": true
+      },
+      "passed": true
+    },
+    {
+      "fault": "identifier_restored",
+      "treatment": "REDACT",
+      "checks": {
+        "completed_before_fault": true,
+        "detected": true,
+        "fresh_approval_required": true,
+        "verification_did_not_mutate": true,
+        "unrelated_tenant_preserved": true,
+        "audit_integrity": true
+      },
+      "passed": true
+    },
+    {
+      "fault": "required_record_lost",
+      "treatment": "RETAIN",
+      "checks": {
+        "completed_before_fault": true,
+        "detected": true,
+        "fresh_approval_required": true,
+        "verification_did_not_mutate": true,
+        "unrelated_tenant_preserved": true,
+        "audit_integrity": true
+      },
+      "passed": true
+    }
+  ]
+}

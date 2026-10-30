@@ -1,0 +1,2 @@
+-r requirements-service.txt
+playwright>=1.48,<2

@@ -1,0 +1,62 @@
+services:
+  contracts-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ghosttrace
+      POSTGRES_USER: ghosttrace
+      POSTGRES_PASSWORD: ${GHOSTTRACE_DB_PASSWORD:?Set a database password}
+    volumes:
+      - contracts-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghosttrace -d ghosttrace"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  migrate:
+    build:
+      context: .
+      dockerfile: code/service/Dockerfile
+    command: ["python", "-m", "service.manage", "init-db"]
+    environment: &service-env
+      GHOSTTRACE_DATABASE_URL: ${GHOSTTRACE_DATABASE_URL:?Set the PostgreSQL SQLAlchemy URL}
+      GHOSTTRACE_SIGNING_KEY: ${GHOSTTRACE_SIGNING_KEY:?Set a signing key}
+      GHOSTTRACE_PRINCIPALS: ${GHOSTTRACE_PRINCIPALS:?Set token digests and identities}
+      GHOSTTRACE_CONNECTORS: ${GHOSTTRACE_CONNECTORS:-{}}
+      GHOSTTRACE_ENV: production
+      GHOSTTRACE_EXECUTION_ENABLED: ${GHOSTTRACE_EXECUTION_ENABLED:-false}
+      GHOSTTRACE_SOURCE_DSN: ${GHOSTTRACE_SOURCE_DSN:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+    depends_on:
+      contracts-db:
+        condition: service_healthy
+  contracts-api:
+    build:
+      context: .
+      dockerfile: code/service/Dockerfile
+    environment: *service-env
+    ports:
+      - "127.0.0.1:8001:8000"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  contracts-worker:
+    build:
+      context: .
+      dockerfile: code/service/Dockerfile
+    command: ["python", "-m", "service.worker"]
+    environment: *service-env
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  contracts-data:

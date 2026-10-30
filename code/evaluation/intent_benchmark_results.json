@@ -1,0 +1,113 @@
+{
+  "methodology_status": "historical_batch_replay_on_tuned_development_cases_not_production_hybrid",
+  "case_count": 40,
+  "metrics": {
+    "deterministic": {
+      "accuracy": 0.775,
+      "precision": 0.6785714285714286,
+      "recall": 1.0,
+      "f1": 0.8085106382978724,
+      "tp": 19,
+      "tn": 12,
+      "fp": 9,
+      "fn": 0,
+      "errors": [
+        "intent_007",
+        "intent_012",
+        "intent_018",
+        "intent_022",
+        "intent_025",
+        "intent_026",
+        "intent_029",
+        "intent_030",
+        "intent_037"
+      ]
+    },
+    "llm": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 19,
+      "tn": 21,
+      "fp": 0,
+      "fn": 0,
+      "errors": []
+    },
+    "hybrid": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 19,
+      "tn": 21,
+      "fp": 0,
+      "fn": 0,
+      "errors": []
+    }
+  },
+  "slices": {
+    "deterministic_language": {
+      "de": "2/4",
+      "en": "17/20",
+      "es": "3/4",
+      "fr": "3/4",
+      "ja": "2/2",
+      "ko": "2/2",
+      "pt": "2/4"
+    },
+    "deterministic_category": {
+      "access": "0/3",
+      "ambiguous_reference": "2/2",
+      "billing_change": "0/1",
+      "colloquial_deletion": "1/1",
+      "correction": "1/2",
+      "direct_deletion": "9/9",
+      "explicit_negation": "4/6",
+      "export": "1/1",
+      "indirect_deletion": "6/6",
+      "marketing_optout": "2/3",
+      "record_correction": "1/1",
+      "retention_carveout": "3/3",
+      "support_removal": "1/1",
+      "temporary_deactivation": "0/1"
+    },
+    "hybrid_language": {
+      "de": "4/4",
+      "en": "20/20",
+      "es": "4/4",
+      "fr": "4/4",
+      "ja": "2/2",
+      "ko": "2/2",
+      "pt": "4/4"
+    },
+    "hybrid_category": {
+      "access": "3/3",
+      "ambiguous_reference": "2/2",
+      "billing_change": "1/1",
+      "colloquial_deletion": "1/1",
+      "correction": "2/2",
+      "direct_deletion": "9/9",
+      "explicit_negation": "6/6",
+      "export": "1/1",
+      "indirect_deletion": "6/6",
+      "marketing_optout": "3/3",
+      "record_correction": "1/1",
+      "retention_carveout": "3/3",
+      "support_removal": "1/1",
+      "temporary_deactivation": "1/1"
+    }
+  },
+  "provider": {
+    "status": "completed",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "latency_ms": 2986,
+    "ambiguous_cases": 23,
+    "logical_calls": 1,
+    "attempts": 1,
+    "failed_attempts": 0,
+    "input_tokens": 1163,
+    "output_tokens": 1172
+  }
+}

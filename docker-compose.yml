@@ -1,0 +1,18 @@
+services:
+  ghosttrace:
+    build:
+      context: .
+      dockerfile: code/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_ENABLED: "false"
+      DATASET_DIR: /workspace/dataset
+    volumes:
+      - ./dataset:/workspace/dataset:ro
+      - ./output.csv:/workspace/output.csv:ro
+      - ./ghosttrace.jsonl:/workspace/ghosttrace.jsonl:ro
+      - ./operator_plan.json:/workspace/operator_plan.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp
