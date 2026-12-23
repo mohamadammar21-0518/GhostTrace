@@ -1,5 +1,7 @@
 # GhostTrace
 
+Trace a deletion contract from verification to recovery. The [recovery drills](code/service/drill.py) exercise synthetic records and check how the service responds when data returns. The [service guide](docs/contracts-service.md) explains the contract lifecycle and release gates.
+
 ## Deletion Contracts service (release candidate)
 
 Executable recovery drills now exercise the actual contract service: delete and restore a synthetic record, redact and restore an identifier, or remove a required retained record. Each drill verifies reopening, fresh approval, tenant isolation and audit integrity. Run from the repository root in PowerShell:
